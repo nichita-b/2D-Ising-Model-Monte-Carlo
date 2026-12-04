@@ -2,9 +2,11 @@
 
 The **Ising model** represents a magnet as a grid of spins, each pointing up or down. Neighbouring spins favour alignment. At low temperature, most spins point the same way. As the lattice heats up, patches of opposing spins appear. Near the transition, rearranging those patches produces large fluctuations in energy. Analyzing this system can be done with a Monte-Carlo simulation.
 
-On a $50\times50$ lattice, I found the **largest heat capacity at 227 K** among the 21 temperatures I sampled. For the interaction strength used here, Onsager’s exact solution puts the transition at **226.92 K** in an infinite lattice, showing an extremely good agreement between exact solution and numerical computation/simulation.
+On a $50\times50$ lattice, I ran **four independent Monte Carlo chains at each of 21 temperatures**. The highest sampled heat capacity was **2.12 ± 0.21** in units of $k_B$ per spin, at **227 K**. Onsager’s infinite-lattice prediction is **226.92 K** for this coupling. The peak falls near the prediction, with its location resolved only at the 15 K spacing of the scan.
 
-![Spin configurations from the simulation at 167, 227, and 347 K. Large regions of aligned spins give way to a fine mixture of up and down spins.](figures/spin-configurations.png)
+![A 50 × 50 lattice starts with every spin up. As the temperature rises, opposite spins form domains and the absolute magnetization falls.](figures/ising-order-to-disorder.gif)
+
+*The animation follows one lattice as it heats from 127 to 347 K. The dot shows its instantaneous absolute magnetization. The estimates below come from separate runs held at fixed temperatures.*
 
 ## What changes near the transition?
 
@@ -13,12 +15,15 @@ I measured three quantities. **Energy per spin** tracks how often neighbours agr
 ![Mean energy rises with temperature, heat capacity peaks at 227 K, and absolute magnetization falls. The dashed line marks Onsager’s critical temperature.](figures/temperature-scan.png)
 
 | Temperature | Energy per spin, $E/(N k_B)$ [K] | Heat capacity per spin, $C_V/(N k_B)$ | Mean absolute magnetization |
-| ---: | ---: | ---: | ---: |
+| :--- | :--- | :--- | :--- |
 | 167 K | −190.79 ± 0.05 | 0.313 ± 0.006 | 0.9732 ± 0.0002 |
 | **227 K** | −141.7 ± 0.7 | 2.12 ± 0.21 | 0.590 ± 0.034 |
 | 347 K | −66.82 ± 0.04 | 0.255 ± 0.002 | 0.0405 ± 0.0006 |
 
-Values are means ± one standard error across four independent runs. At 347 K the lattice has little net alignment, yet its energy is still negative. Neighbours can favour the same direction locally even after the lattice has lost most of its overall order. This shows small scale correlation between spins despite the absence of long range correlation.
+Each entry is the mean of four chain estimates ± one Monte Carlo standard error. **The peak is also the least precisely estimated of these three heat capacities.** At 227 K the standard error is about 10% of the estimate, compared with about 2% at 167 K and less than 1% at 347 K.
+
+At 347 K the mean absolute magnetization is only 0.0405, yet neighbouring spins still point the same way about **67% of the time**. This follows from the energy. Each aligned bond contributes $-J$, each opposing bond contributes $+J$, and there are two bonds per spin. Local alignment can persist even when opposite domains largely cancel across the lattice.
+
 
 ## How does the Monte Carlo sampler work?
 
@@ -45,7 +50,7 @@ Successive sweeps are correlated. I therefore calculated one estimate per chain 
 **A small lattice gives an exact benchmark.** At 275 K I enumerated all 512 states of a $3\times3$ lattice, weighted each by its Boltzmann probability, and compared the result with 40,000 measured Monte Carlo sweeps.
 
 | Observable | Exact | Monte Carlo |
-| --- | ---: | ---: |
+| --- | --- | --- |
 | Energy per spin [K] | −130.196 | −129.751 |
 | Heat capacity per spin [units of $k_B$] | 0.620 | 0.617 |
 | Mean absolute magnetization | 0.757 | 0.756 |
