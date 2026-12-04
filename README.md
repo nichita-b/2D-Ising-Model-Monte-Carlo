@@ -41,7 +41,7 @@ $$
 
 Successive sweeps are correlated. I therefore calculated one estimate per chain and used the spread of the four estimates to quantify uncertainty in their mean, $\mathrm{SE}=s_{\mathrm{chains}}/\sqrt{4}$. This captures run-to-run variation. Shared bias from incomplete equilibration requires a separate check.
 
-## How did I check the results?
+## How are the results checked?
 
 **Starting conditions mattered.** At 152 K, a randomly initialized chain retained opposing domains throughout the run. Its energy stayed above that of an aligned-start chain even after burn-in. Below the transition I therefore used two all-up and two all-down starts. Both orientations are equivalent for the three observables. At and above the exact transition temperature I used two aligned and two random starts.
 
