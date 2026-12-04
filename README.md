@@ -55,6 +55,10 @@ Successive sweeps are correlated. I therefore calculated one estimate per chain 
 | Heat capacity per spin [units of $k_B$] | 0.620 | 0.617 |
 | Mean absolute magnetization | 0.757 | 0.756 |
 
+## Conclusions
+
+The heat-capacity peak at **227 K** coincides with the loss of alignment across the lattice. Local order persists well above the transition. Even at 347 K, about two-thirds of neighbouring spins still point the same way. The four independent runs put the relative standard error on the peak height at about **10%**. To locate the transition more precisely, I would sample temperatures more finely around 227 K and compare how the peak shifts with lattice size.
+
 ## Disclaimer
 
 Project was done during my time at the University of Groningen in 2025 without the use of generative AI.
