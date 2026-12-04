@@ -1,8 +1,8 @@
 # Finding a phase transition in the Ising model with Monte Carlo simulation
 
-How can we tell when a magnet loses its order by watching its energy fluctuate? On a $50\times50$ lattice, I found the **largest heat capacity at 227 K** among the 21 temperatures I sampled. For the interaction strength used here, Onsager’s exact solution puts the transition at **226.92 K** in an infinite lattice. The 15 K spacing of my scan limits how precisely it locates the peak.
+The **Ising model** represents a magnet as a grid of spins, each pointing up or down. Neighbouring spins favour alignment. At low temperature, most spins point the same way. As the lattice heats up, patches of opposing spins appear. Near the transition, rearranging those patches produces large fluctuations in energy. Analyzing this system can be done with a Monte-Carlo simulation.
 
-The **Ising model** represents a magnet as a grid of spins, each pointing up or down. Neighbouring spins favour alignment. At low temperature, most spins point the same way. As the lattice heats up, patches of opposing spins appear. Near the transition, rearranging those patches produces large fluctuations in energy.
+How can we tell when a magnet loses its order by watching its energy fluctuate? On a $50\times50$ lattice, I found the **largest heat capacity at 227 K** among the 21 temperatures I sampled. For the interaction strength used here, Onsager’s exact solution puts the transition at **226.92 K** in an infinite lattice. The 15 K spacing of my scan limits how precisely it locates the peak.
 
 ![Spin configurations from the simulation at 167, 227, and 347 K. Large regions of aligned spins give way to a fine mixture of up and down spins.](figures/spin-configurations.png)
 
@@ -49,3 +49,7 @@ Successive sweeps are correlated. I therefore calculated one estimate per chain 
 | Energy per spin [K] | −130.196 | −129.751 |
 | Heat capacity per spin [units of $k_B$] | 0.620 | 0.617 |
 | Mean absolute magnetization | 0.757 | 0.756 |
+
+## Disclaimer
+
+Project was done during my time at the University of Groningen in 2025 without the use of generative AI.
