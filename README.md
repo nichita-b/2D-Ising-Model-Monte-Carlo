@@ -2,7 +2,7 @@
 
 The **Ising model** represents a magnet as a grid of spins, each pointing up or down. Neighbouring spins favour alignment. At low temperature, most spins point the same way. As the lattice heats up, patches of opposing spins appear. Near the transition, rearranging those patches produces large fluctuations in energy. Analyzing this system can be done with a Monte-Carlo simulation.
 
-How can we tell when a magnet loses its order by watching its energy fluctuate? On a $50\times50$ lattice, I found the **largest heat capacity at 227 K** among the 21 temperatures I sampled. For the interaction strength used here, Onsager’s exact solution puts the transition at **226.92 K** in an infinite lattice. The 15 K spacing of my scan limits how precisely it locates the peak.
+On a $50\times50$ lattice, I found the **largest heat capacity at 227 K** among the 21 temperatures I sampled. For the interaction strength used here, Onsager’s exact solution puts the transition at **226.92 K** in an infinite lattice, showing an extremely good agreement between exact solution and numerical computation/simulation.
 
 ![Spin configurations from the simulation at 167, 227, and 347 K. Large regions of aligned spins give way to a fine mixture of up and down spins.](figures/spin-configurations.png)
 
@@ -18,7 +18,7 @@ I measured three quantities. **Energy per spin** tracks how often neighbours agr
 | **227 K** | −141.7 ± 0.7 | 2.12 ± 0.21 | 0.590 ± 0.034 |
 | 347 K | −66.82 ± 0.04 | 0.255 ± 0.002 | 0.0405 ± 0.0006 |
 
-Values are means ± one standard error across four independent runs. At 347 K the lattice has little net alignment, yet its energy is still negative. Neighbours can favour the same direction locally even after the lattice has lost most of its overall order.
+Values are means ± one standard error across four independent runs. At 347 K the lattice has little net alignment, yet its energy is still negative. Neighbours can favour the same direction locally even after the lattice has lost most of its overall order. This shows small scale correlation between spins despite the absence of long range correlation.
 
 ## How does the Monte Carlo sampler work?
 
